@@ -1,140 +1,267 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Content Planner</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Content Planner</title>
 
-  <!-- Font dari Google Fonts: Bricolage Grotesque (judul, angka) dan Plus Jakarta Sans (isi) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <link rel="stylesheet" href="header.css">
-</head>
-<body>
+    <link rel="stylesheet" href="header.css" />
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      style="position: absolute"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <symbol id="i-cek" viewBox="0 0 24 24">
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </symbol>
+      <symbol id="i-jam" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 7.5V12l3 2" />
+      </symbol>
+      <symbol id="i-awas" viewBox="0 0 24 24">
+        <path d="M12 4l9 16H3z" />
+        <path d="M12 10v4M12 17.2v.1" />
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M8 5.5v13l11-6.5z" />
+      </symbol>
+    </svg>
 
-  <!-- Kumpulan ikon (sprite). Disembunyikan; dipanggil lewat <use href="#nama-ikon"> -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-cek" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-    <symbol id="i-jam" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-    <symbol id="i-awas" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.2v.1"/></symbol>
-    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
-  </svg>
+    <div class="wrap">
+      <nav class="nav" id="nav" aria-label="Navigasi utama">
+        <a class="nav-brand" href="#beranda">
+          <span class="nav-logo" aria-hidden="true"
+            ><svg viewBox="0 0 24 24"><use href="#i-play" /></svg
+          ></span>
+          <span class="nav-name">Content planner</span>
+        </a>
 
-  <div class="wrap">
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="navLinks"
+          aria-label="Buka menu"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="g1" d="M4 7h16" />
+            <path class="g2" d="M4 12h16" />
+            <path class="g3" d="M4 17h16" />
+          </svg>
+        </button>
 
-    <!-- =====================================================
-         ANGGOTA 1 : NAVBAR
-         Menempel di atas saat halaman di-scroll. Tiap tautan menuju id bagian di bawah:
-           #beranda (header + 4 kartu ringkasan, milik Anggota 1), #papan (Anggota 3),
-           #endorsement (Anggota 4), #rekap (Anggota 5).
-         Tautan ke bagian anggota lain baru berfungsi setelah kode digabung dan
-         mereka memasang id-nya. Sebelum itu, klik tautan tidak menimbulkan error.
-         ===================================================== -->
-    <nav class="nav" id="nav" aria-label="Navigasi utama">
-      <a class="nav-brand" href="#beranda">
-        <span class="nav-logo" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-play"/></svg></span>
-        <span class="nav-name">Content planner</span>
-      </a>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#beranda" aria-current="true">Beranda</a></li>
+          <li><a href="#papan">Papan produksi</a></li>
+          <li><a href="#endorsement">Endorsement</a></li>
+          <li><a href="#rekap">Rekap</a></li>
+        </ul>
+      </nav>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Buka menu">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="g1" d="M4 7h16"/><path class="g2" d="M4 12h16"/><path class="g3" d="M4 17h16"/></svg>
-      </button>
+      <div id="beranda">
+        <header class="hero">
+          <div class="hero-main">
+            <p class="kicker">Studio kreator TikTok dan Reels</p>
+            <h1>Content planner</h1>
+            <p class="lead">
+              Atur jadwal posting, pantau progres produksi, dan catat pemasukan
+              endorsement di satu tempat.
+            </p>
 
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#beranda" aria-current="true">Beranda</a></li>
-        <li><a href="#papan">Papan produksi</a></li>
-        <li><a href="#endorsement">Endorsement</a></li>
-        <li><a href="#rekap">Rekap</a></li>
-      </ul>
-    </nav>
+            <div class="hero-btns">
+              <button id="addK" type="button">Konten baru</button>
+              <button id="addE" type="button" class="alt">
+                Endorsement baru
+              </button>
+            </div>
+          </div>
 
-    <!-- =====================================================
-         ANGGOTA 1 : HEADER (judul, tahapan produksi, tombol utama)
-         ===================================================== -->
-    <!-- #beranda membungkus header DAN 4 kartu ringkasan, jadi keduanya satu bagian "Beranda" di navbar -->
-    <div id="beranda">
+          <div class="hero-art" aria-hidden="true">
+            <svg viewBox="0 0 320 210" fill="none">
+              <circle
+                cx="176"
+                cy="106"
+                r="88"
+                fill="#F3F4F6"
+                stroke="#C7CDD9"
+              />
+              <g transform="rotate(6 176 106)">
+                <rect
+                  x="122"
+                  y="18"
+                  width="102"
+                  height="174"
+                  rx="19"
+                  fill="#1D2846"
+                />
+                <rect
+                  x="130"
+                  y="27"
+                  width="86"
+                  height="156"
+                  rx="13"
+                  fill="#FFFFFF"
+                />
+                <rect
+                  x="130"
+                  y="27"
+                  width="86"
+                  height="84"
+                  rx="13"
+                  fill="#1D2846"
+                />
+                <circle cx="173" cy="69" r="19" fill="#949492" />
+                <path d="M167 59v20l16-10z" fill="#1D2846" />
+                <rect
+                  x="140"
+                  y="121"
+                  width="58"
+                  height="7"
+                  rx="3.5"
+                  fill="#1D2846"
+                />
+                <rect
+                  x="140"
+                  y="135"
+                  width="66"
+                  height="6"
+                  rx="3"
+                  fill="#C7CDD9"
+                />
+                <rect
+                  x="140"
+                  y="147"
+                  width="42"
+                  height="6"
+                  rx="3"
+                  fill="#C7CDD9"
+                />
+                <circle cx="144" cy="165" r="4" fill="#1D2846" />
+                <circle cx="156" cy="165" r="4" fill="#949492" />
+                <circle cx="168" cy="165" r="4" fill="#C7CDD9" />
+              </g>
+              <rect
+                x="18"
+                y="46"
+                width="90"
+                height="36"
+                rx="18"
+                fill="#1D2846"
+              />
+              <circle cx="36" cy="64" r="9" fill="#FFFFFF" />
+              <path
+                d="M32.5 64l2.5 2.5 5-5.5"
+                stroke="#1D2846"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <rect x="52" y="58" width="40" height="6" rx="3" fill="#FFFFFF" />
+              <rect
+                x="52"
+                y="68"
+                width="24"
+                height="5"
+                rx="2.5"
+                fill="#D9DADD"
+              />
 
-    <header class="hero">
+              <rect
+                x="218"
+                y="132"
+                width="86"
+                height="36"
+                rx="18"
+                fill="#949492"
+              />
+              <circle cx="236" cy="150" r="9" fill="#FFFFFF" />
+              <path
+                d="M236 145v5l3.5 2"
+                stroke="#1D2846"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <rect
+                x="252"
+                y="144"
+                width="36"
+                height="6"
+                rx="3"
+                fill="#0E1630"
+              />
+              <rect
+                x="252"
+                y="154"
+                width="22"
+                height="5"
+                rx="2.5"
+                fill="#FFFFFF"
+              />
+            </svg>
+          </div>
+        </header>
 
-      <!-- Bagian 1 di gambar: judul dan deskripsi web -->
-      <div class="hero-main">
-        <p class="kicker">Studio kreator TikTok dan Reels</p>
-        <h1>Content planner</h1>
-        <p class="lead">Atur jadwal posting, pantau progres produksi, dan catat pemasukan endorsement di satu tempat.</p>
+        <section aria-label="Ringkasan">
+          <div id="stats" class="stats" aria-live="polite"></div>
+        </section>
 
-        <!-- Bagian 3 di gambar: tombol utama. Klik #addK dikerjakan Anggota 2, klik #addE dikerjakan Anggota 4 -->
-        <div class="hero-btns">
-          <button id="addK" type="button">Konten baru</button>
-          <button id="addE" type="button" class="alt">Endorsement baru</button>
-        </div>
+        <section class="flow-box" aria-label="Alur produksi">
+          <div class="flow-head">
+            <h2>Alur produksi</h2>
+          </div>
+          <ol id="stages" class="stages" aria-label="Tahapan produksi">
+            <li class="s1">
+              <span class="no">1</span>
+              <span class="stage-txt">
+                <strong>Ide</strong>
+                <span class="ket">Tentukan topik &amp; jadwal</span>
+              </span>
+              <span class="stage-cnt" data-stage-count="ide">0</span>
+            </li>
+            <li class="s2">
+              <span class="no">2</span>
+              <span class="stage-txt">
+                <strong>Take video</strong>
+                <span class="ket">Rekam bahan video</span>
+              </span>
+              <span class="stage-cnt" data-stage-count="take">0</span>
+            </li>
+            <li class="s3">
+              <span class="no">3</span>
+              <span class="stage-txt">
+                <strong>Editing</strong>
+                <span class="ket">Potong &amp; rapikan video</span>
+              </span>
+              <span class="stage-cnt" data-stage-count="edit">0</span>
+            </li>
+            <li class="s4">
+              <span class="no">4</span>
+              <span class="stage-txt">
+                <strong>Tayang</strong>
+                <span class="ket">Unggah &amp; publikasikan</span>
+              </span>
+              <span class="stage-cnt" data-stage-count="tayang">0</span>
+            </li>
+          </ol>
+        </section>
       </div>
 
-      <!-- Hiasan: ilustrasi layar HP (tidak dibaca screen reader) -->
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 340 330" fill="none">
-          <circle cx="180" cy="168" r="140" fill="rgba(255,255,255,.06)" stroke="rgba(255,255,255,.18)"/>
-          <g transform="rotate(7 180 170)">
-            <rect x="106" y="40" width="150" height="262" rx="26" fill="#080E20" stroke="rgba(255,255,255,.3)" stroke-width="2"/>
-            <rect x="116" y="52" width="130" height="238" rx="18" fill="#16203F"/>
-            <rect x="116" y="52" width="130" height="150" rx="18" fill="#3A5CA8"/>
-            <circle cx="181" cy="127" r="30" fill="#949492"/>
-            <path d="M172 112v30l26-15z" fill="#0E1630"/>
-            <rect x="130" y="218" width="84" height="9" rx="4.5" fill="#fff" opacity=".92"/>
-            <rect x="130" y="236" width="102" height="7" rx="3.5" fill="#fff" opacity=".3"/>
-            <rect x="130" y="251" width="64" height="7" rx="3.5" fill="#fff" opacity=".3"/>
-            <circle cx="136" cy="272" r="5" fill="#F3F4F6"/><circle cx="152" cy="272" r="5" fill="#D9DADD"/>
-            <circle cx="168" cy="272" r="5" fill="#949492"/><circle cx="184" cy="272" r="5" fill="#3A5CA8"/>
-          </g>
-          <g>
-            <rect x="22" y="84" width="104" height="44" rx="22" fill="#fff"/>
-            <circle cx="46" cy="106" r="12" fill="#1D2846"/>
-            <path d="M40.5 106.5l4 4 7-8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="64" y="99" width="48" height="8" rx="4" fill="#0E1630"/>
-            <rect x="64" y="112" width="30" height="6" rx="3" fill="#C4C6CC"/>
-          </g>
-          <g>
-            <rect x="236" y="206" width="96" height="44" rx="22" fill="#fff"/>
-            <circle cx="260" cy="228" r="12" fill="#949492"/>
-            <path d="M260 221v7l4.5 3" stroke="#0E1630" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <rect x="278" y="221" width="42" height="8" rx="4" fill="#0E1630"/>
-            <rect x="278" y="234" width="26" height="6" rx="3" fill="#C4C6CC"/>
-          </g>
-        </svg>
-      </div>
+      <!-- Bagian anggota lain ditaruh di bawah sini -->
+    </div>
 
-      <!-- Bagian 2 di gambar: tahapan produksi (urutan 1 sampai 4, jadi pakai <ol>) -->
-      <ol class="stages" aria-label="Tahapan produksi">
-        <li class="s1"><span class="no">1</span><strong>Ide</strong><span class="ket">Tentukan topik dan jadwal posting</span></li>
-        <li class="s2"><span class="no">2</span><strong>Take video</strong><span class="ket">Rekam bahan videonya</span></li>
-        <li class="s3"><span class="no">3</span><strong>Editing</strong><span class="ket">Potong dan rapikan hasil rekaman</span></li>
-        <li class="s4"><span class="no">4</span><strong>Tayang</strong><span class="ket">Unggah dan publikasikan</span></li>
-      </ol>
-    </header>
-
-    <!-- =====================================================
-         ANGGOTA 1 : DASHBOARD (4 kartu ringkasan)
-         Bagian 4 di gambar. Isinya dibuat oleh JavaScript (renderRingkasan di script.js)
-         ===================================================== -->
-    <section aria-label="Ringkasan">
-      <div id="stats" class="stats" aria-live="polite"></div>
-    </section>
-
-    </div><!-- akhir #beranda -->
-
-    <!-- =====================================================
-         BAGIAN ANGGOTA LAIN DITARUH DI BAWAH SINI
-         Supaya navbar berfungsi, beri id pada pembungkus bagian masing-masing:
-         Anggota 3 : papan produksi (#filters, #board)   -> <section id="papan">
-         Anggota 4 : endorsement (#endo, dialog #dE)     -> <section id="endorsement">
-         Anggota 5 : rekap (#bars, #brands, #reset)      -> <section id="rekap">
-         (Selama id-nya belum dipasang, klik tautannya belum menggulir ke mana-mana, tapi tidak error.)
-         Anggota 2 : dialog form konten (#dK)
-         ===================================================== -->
-
-  </div>
-
-  <script src="header.js"></script>
-</body>
+    <script src="header.js"></script>
+  </body>
 </html>
