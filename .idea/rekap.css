@@ -1,0 +1,82 @@
+/* ===== Warna dan dasar ===== */
+:root {
+  --bg: #f4f3fb; --card: #ffffff; --ink: #1b1840; --mut: #6b6a8a; --line: #e7e5f5;
+  --pri: #5b3df5; --ok: #12a36b; --okb: #dcf7ea; --wa: #d98a06; --wab: #fff0cc;
+  --er: #e5484d; --erb: #ffe3e4; --tt: #0ea5c6; --ttb: #d9f4fa; --rl: #e2438f; --rlb: #fde4f0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 500 15px/1.5 Arial, Helvetica, sans-serif; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, p { margin: 0; }
+
+/* ===== Header ===== */
+.topbar { background: var(--card); border-bottom: 1px solid var(--line); }
+.bar { max-width: 1120px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 16px; }
+.logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+.logo-icon { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, var(--pri), var(--rl)); }
+nav { flex: 1; overflow-x: auto; }
+nav ul { display: flex; gap: 4px; }
+nav a { display: block; white-space: nowrap; padding: 8px 14px; border-radius: 999px; color: var(--mut); text-decoration: none; font-weight: 600; font-size: 14px; }
+nav a:hover { background: var(--bg); }
+nav a[aria-current="page"] { background: var(--pri); color: #fff; }
+
+/* ===== Isi halaman ===== */
+main { max-width: 1120px; margin: 0 auto; padding: 24px 20px 20px; }
+h1 { font-size: clamp(26px, 4vw, 36px); letter-spacing: -.02em; }
+.lead { color: var(--mut); margin: 6px 0 20px; }
+.title { font-size: 19px; margin: 28px 0 12px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+.panel h2 { font-size: 16px; }
+
+/* ===== Kartu ringkasan ===== */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.stat { color: #fff; border-radius: 18px; padding: 18px; }
+.stat h2 { font-size: 14px; font-weight: 600; opacity: .92; }
+.stat p { font-size: 28px; font-weight: 800; margin-top: 4px; }
+.s1 { background: linear-gradient(135deg, #12a36b, #0d8a74); }
+.s2 { background: linear-gradient(135deg, #f59e0b, #e0780a); }
+.s3 { background: linear-gradient(135deg, #5b3df5, #8b5cf6); }
+.s4 { background: linear-gradient(135deg, #e2438f, #c92a6b); }
+
+/* ===== Grafik ===== */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+.legend { margin: 8px 0; }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+.ok { background: var(--okb); color: var(--ok); }
+.wa { background: var(--wab); color: var(--wa); }
+.er { background: var(--erb); color: var(--er); }
+.TikTok { background: var(--ttb); color: var(--tt); }
+.Reels { background: var(--rlb); color: var(--rl); }
+
+.bars { display: flex; align-items: flex-end; gap: 10px; height: 210px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 6px; font-size: 12px; color: var(--mut); }
+.stack { width: 100%; max-width: 46px; display: flex; flex-direction: column; justify-content: flex-end; }
+.seg-wa { background: #f5b73b; border-radius: 8px 8px 0 0; }
+.seg-ok { background: linear-gradient(#5b3df5, #8b5cf6); border-radius: 8px 8px 0 0; }
+.seg-wa + .seg-ok { border-radius: 0; }
+
+.li li { margin-top: 14px; }
+.li .top { display: flex; justify-content: space-between; }
+.track { height: 10px; margin-top: 6px; border-radius: 6px; background: #eeecfa; overflow: hidden; }
+.track i { display: block; height: 100%; }
+
+/* ===== Tabel ===== */
+.scroll { overflow-x: auto; padding: 6px 14px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); }
+th { color: var(--mut); font-size: 13px; font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+.kosong { text-align: center; color: var(--mut); padding: 20px; }
+
+/* ===== Footer dan tombol reset ===== */
+.foot { max-width: 1120px; margin: 24px auto 40px; padding: 0 20px; display: flex; justify-content: center; align-items: center; gap: 14px; flex-wrap: wrap; color: var(--mut); font-size: 13px; }
+#reset { border: 1px solid var(--line); background: var(--card); color: var(--ink); padding: 8px 14px; border-radius: 12px; font: 600 14px Arial, Helvetica, sans-serif; cursor: pointer; }
+#reset:hover { border-color: var(--pri); }
+a:focus-visible, button:focus-visible { outline: 3px solid #8b5cf6; outline-offset: 2px; }
+
+/* ===== HP ===== */
+@media (max-width: 600px) {
+  .bar { flex-wrap: wrap; }
+  nav { flex-basis: 100%; }
+  main { padding: 18px 14px 10px; }
+}
