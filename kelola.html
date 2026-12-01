@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kelola Konten</title>
+    <link rel="stylesheet" href="kelolakonten.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>Kelola konten</h1>
+      <button type="button" class="pri" id="addK">+ Tambah konten</button>
+    </header>
+
+    <main>
+      <p class="kosong" id="kosongK" hidden>
+        Belum ada konten. Klik "Tambah konten" untuk mulai.
+      </p>
+      <section class="daftar" id="listK"></section>
+    </main>
+
+    <!-- Bagian 1: judul jendela form -->
+    <dialog id="dK">
+      <h2 id="tK">Tambah konten</h2>
+
+      <!-- Bagian 2: isian form -->
+      <form id="fK" method="dialog" novalidate>
+        <input type="hidden" id="idK" />
+
+        <label for="judulK">Judul</label>
+        <input
+          type="text"
+          id="judulK"
+          placeholder="Contoh: Review Brand Y"
+          required
+        />
+
+        <label for="platformK">Platform</label>
+        <select id="platformK">
+          <option>TikTok</option>
+          <option>Instagram</option>
+          <option>YouTube</option>
+        </select>
+
+        <label for="statusK">Status</label>
+        <select id="statusK">
+          <option>Ide</option>
+          <option>Take video</option>
+          <option>Editing</option>
+          <option>Siap tayang</option>
+          <option>Tayang</option>
+        </select>
+
+        <label for="tglK">Tanggal tayang</label>
+        <input type="date" id="tglK" required />
+
+        <label for="selE">Endorsement terkait</label>
+        <select id="selE"></select>
+
+        <p class="error" id="errK" role="alert" hidden></p>
+
+        <!-- Bagian 3: tombol Batal dan Simpan -->
+        <div class="fb">
+          <button type="button" data-close>Batal</button>
+          <button type="submit" class="pri">Simpan</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="konten.js"></script>
+  </body>
+</html>
