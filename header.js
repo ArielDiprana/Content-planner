@@ -171,6 +171,23 @@ function render() {
   renderRingkasan();
   renderAlurProduksi();
 }
+// Memuat isi navbar.html ke dalam wadah #navbar-slot tanpa menggabung file
+async function muatNavbar() {
+  const slot = $('#navbar-slot');
+  if (!slot) return;
 
-render();
-setupNavbar();
+  try {
+    const res = await fetch('navbar.html');
+    if (!res.ok) throw new Error('Gagal memuat navbar.html');
+    slot.innerHTML = await res.text();
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+muatNavbar().then(() => {
+  render();
+  setupNavbar();
+});
+// render();
+// setupNavbar();
