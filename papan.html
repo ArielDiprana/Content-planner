@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Papan produksi</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="top">
+        <h1>Papan produksi</h1>
+        <button class="pri" id="btnTambah">Konten baru</button>
+      </div>
+
+      <!-- Filter platform dan status -->
+      <div class="bar">
+        <button class="pill on" data-platform="Semua">Semua</button>
+        <button class="pill" data-platform="TikTok">TikTok</button>
+        <button class="pill" data-platform="Reels">Reels</button>
+        <select id="filterStatus">
+          <option>Semua</option>
+          <option>Ide</option>
+          <option>Take Video</option>
+          <option>Editing</option>
+          <option>Tayang</option>
+        </select>
+      </div>
+
+      <!-- Papan 4 kolom, diisi oleh script.js -->
+      <div class="board" id="board"></div>
+    </main>
+
+    <!-- Form tambah / ubah konten -->
+    <dialog id="dialogForm">
+      <form method="dialog" id="formKonten">
+        <h2 id="judulForm">Konten baru</h2>
+        <label>Judul<input name="judul" required /></label>
+        <label
+          >Platform
+          <select name="platform">
+            <option>TikTok</option>
+            <option>Reels</option>
+          </select>
+        </label>
+        <label
+          >Status
+          <select name="status">
+            <option>Ide</option>
+            <option>Take Video</option>
+            <option>Editing</option>
+            <option>Tayang</option>
+          </select>
+        </label>
+        <label
+          >Tanggal tayang<input type="date" name="tanggal" required
+        /></label>
+        <label>Brand (opsional)<input name="brand" /></label>
+        <div class="fb">
+          <button type="button" id="btnBatal">Batal</button>
+          <button class="pri">Simpan</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
