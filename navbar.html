@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="id">
+  <!-- ========== HEAD ==========
+       Berisi pengaturan halaman yang tidak tampil di layar:
+       encoding UTF-8, viewport agar responsif di HP, judul tab,
+       font Plus Jakarta Sans dari Google Fonts, dan tautan ke navbar.css
+       (tempat variabel :root dan seluruh gaya navbar berada). -->
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="navbar.css" />
+  </head>
+
+  <body>
+    <!-- ========== NAVBAR ==========
+         <header> = pembungkus kepala halaman (elemen semantik, baik untuk SEO).
+         <nav> = menandai blok navigasi utama; aria-label membantu pembaca layar.
+         Di dalamnya ada dua fitur: Brand (kiri) dan Menu (kanan). -->
+    <header class="navbar">
+      <nav class="navbar__inner" aria-label="Navigasi utama">
+        <!-- ----- FITUR 1: BRAND (logo + nama aplikasi) -----
+             Satu tautan yang berisi lingkaran logo dengan ikon play (SVG)
+             dan teks "Content planner". Jika diklik, pengguna kembali ke Beranda.
+             aria-hidden="true" dipakai karena ikon hanya dekorasi. -->
+        <a href="#beranda" class="navbar__brand">
+          <span class="navbar__logo" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+            >
+              <path d="M8 5l11 7-11 7z" />
+            </svg>
+          </span>
+          <span class="navbar__title">Content planner</span>
+        </a>
+
+        <!-- ----- FITUR 2: MENU NAVIGASI -----
+             Daftar tautan memakai <ul> karena menu adalah kumpulan item yang tidak berurutan.
+             Isinya: Beranda, Kelola Konten, dan Rekap dan Data.
+             Class "is-active" + aria-current="page" menandai halaman yang sedang dibuka
+             (warnanya berbeda); pindahkan ke menu lain sesuai halaman aktif. -->
+        <ul class="navbar__menu">
+          <li>
+            <a
+              href="#beranda"
+              class="navbar__link is-active"
+              aria-current="page"
+              >Beranda</a
+            >
+          </li>
+          <li>
+            <a href="#kelola-konten" class="navbar__link">Kelola Konten</a>
+          </li>
+          <li>
+            <a href="#rekap-dan-data" class="navbar__link">Rekap dan Data</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+  </body>
+</html>
