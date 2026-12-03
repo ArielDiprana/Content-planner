@@ -1,0 +1,190 @@
+<!doctype html>
+<!-- Memberi tahu browser bahwa ini dokumen HTML5 -->
+<html lang="id">
+  <!-- Elemen akar halaman; lang="id" = bahasa Indonesia (membantu SEO & screen reader) -->
+  <head>
+    <!-- Bagian metadata, tidak tampil di layar -->
+    <meta charset="UTF-8" />
+    <!-- Encoding karakter UTF-8 agar huruf/simbol tampil benar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Membuat layout responsif di HP -->
+    <title>Content Planner</title>
+    <!-- Judul pada tab browser -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <!-- Mempercepat koneksi ke Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Koneksi ke server file font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Memuat font Plus Jakarta Sans (tebal 400, 600, 800) -->
+
+    <link rel="stylesheet" href="header.css" />
+    <!-- Menghubungkan file CSS eksternal -->
+  </head>
+  <body>
+    <!-- Seluruh konten yang tampil di layar -->
+
+    <header class="hero">
+      <!-- Kartu header utama; <header> = elemen semantik untuk bagian kepala -->
+
+      <div class="hero__content">
+        <!-- Pembungkus sisi kiri: teks + tombol -->
+        <p class="hero__eyebrow">Studio kreator TikTok dan Reels</p>
+        <!-- Teks kecil di atas judul -->
+        <h1 class="hero__title">Content planner</h1>
+        <!-- Judul utama halaman (cukup satu h1 per halaman) -->
+        <p class="hero__desc">
+          <!-- Paragraf deskripsi -->
+          Atur jadwal posting, pantau progres produksi, dan catat pemasukan
+          endorsement di satu tempat.
+          <!-- Isi deskripsi -->
+        </p>
+
+        <div class="hero__actions">
+          <!-- Wadah dua tombol agar sejajar -->
+          <a href="#konten-baru" class="btn btn--primary">Konten baru</a>
+          <!-- Tombol utama (warna navy penuh) -->
+          <a href="#endorsement-baru" class="btn btn--secondary"
+            >Endorsement baru</a
+          >
+          <!-- Tombol sekunder (abu-abu, ber-border) -->
+        </div>
+      </div>
+
+      <div class="hero__art" aria-hidden="true">
+        <!-- Sisi kanan: ilustrasi dekoratif; aria-hidden = diabaikan screen reader -->
+        <svg
+          viewBox="0 0 280 200"
+          width="280"
+          height="200"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Kanvas SVG berukuran 280x200 -->
+          <circle cx="140" cy="100" r="78" class="art-circle" />
+          <!-- Lingkaran abu-abu muda di belakang HP -->
+
+          <g transform="rotate(5 140 100)">
+            <!-- Grup HP, dimiringkan 5 derajat -->
+            <rect
+              x="98"
+              y="18"
+              width="84"
+              height="150"
+              rx="10"
+              class="art-phone"
+            />
+            <!-- Badan HP (navy) -->
+            <rect
+              x="106"
+              y="26"
+              width="68"
+              height="64"
+              rx="6"
+              class="art-screen"
+            />
+            <!-- Area video di layar HP -->
+            <circle cx="140" cy="58" r="14" class="art-play-bg" />
+            <!-- Lingkaran abu-abu tombol play -->
+            <path d="M136 51 L148 58 L136 65 Z" class="art-phone" />
+            <!-- Segitiga ikon play -->
+            <rect
+              x="106"
+              y="98"
+              width="68"
+              height="60"
+              rx="5"
+              class="art-card"
+            />
+            <!-- Kartu putih di bawah video -->
+            <rect
+              x="112"
+              y="106"
+              width="30"
+              height="5"
+              rx="2.5"
+              class="art-phone"
+            />
+            <!-- Garis judul (navy) -->
+            <rect
+              x="112"
+              y="117"
+              width="56"
+              height="4"
+              rx="2"
+              class="art-line"
+            />
+            <!-- Garis teks 1 (abu) -->
+            <rect
+              x="112"
+              y="126"
+              width="46"
+              height="4"
+              rx="2"
+              class="art-line"
+            />
+            <!-- Garis teks 2 (abu) -->
+            <circle cx="115" cy="145" r="3" class="art-phone" />
+            <!-- Titik indikator 1 -->
+            <circle cx="124" cy="145" r="3" class="art-dot" />
+            <!-- Titik indikator 2 -->
+            <circle cx="133" cy="145" r="3" class="art-line" />
+            <!-- Titik indikator 3 -->
+          </g>
+
+          <rect x="4" y="38" width="80" height="30" rx="15" class="art-phone" />
+          <!-- Pil navy kiri atas -->
+          <circle cx="19" cy="53" r="8" class="art-check-bg" />
+          <!-- Lingkaran putih untuk ikon centang -->
+          <path d="M15 53 L18 56 L23 50" class="art-check" />
+          <!-- Tanda centang -->
+          <rect
+            x="34"
+            y="47"
+            width="38"
+            height="5"
+            rx="2.5"
+            class="art-white"
+          />
+          <!-- Garis putih atas dalam pil -->
+          <rect x="34" y="56" width="24" height="4" rx="2" class="art-white" />
+          <!-- Garis putih bawah dalam pil -->
+
+          <rect
+            x="196"
+            y="140"
+            width="80"
+            height="30"
+            rx="15"
+            class="art-grey"
+          />
+          <!-- Pil abu kanan bawah -->
+          <circle cx="212" cy="155" r="8" class="art-check-bg" />
+          <!-- Lingkaran putih untuk ikon jam -->
+          <path d="M212 150 V155 H216" class="art-clock" />
+          <!-- Jarum jam -->
+          <rect
+            x="226"
+            y="148"
+            width="38"
+            height="5"
+            rx="2.5"
+            class="art-phone"
+          />
+          <!-- Garis navy atas dalam pil -->
+          <rect
+            x="226"
+            y="157"
+            width="24"
+            height="4"
+            rx="2"
+            class="art-phone"
+          />
+          <!-- Garis navy bawah dalam pil -->
+        </svg>
+      </div>
+    </header>
+  </body>
+</html>

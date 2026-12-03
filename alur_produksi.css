@@ -1,0 +1,140 @@
+
+
+
+
+/* 1. PEMBUNGKUS & VARIABEL KHUSUS ALUR PRODUKSI */
+
+/* Kartu putih besar yang membungkus judul dan semua tahap */
+.alur {
+  --navy: #1b2545;         /* warna utama: judul, nomor 1, badge jumlah */
+  --navy-sedang: #2e3d78;  /* nomor tahap 3 (Editing) */
+  --abu-nomor: #8c8c8c;    /* nomor tahap 2 (Take video) */
+  --abu-teks: #6b7385;     /* keterangan singkat */
+  --kartu: #e8eaf1;        /* latar kartu tahap */
+  --garis: #dfe2ea;        /* garis tepi & pemisah */
+  --putih: #ffffff;
+
+  max-width: var(--container-max, 1200px);   /* seragam dengan komponen lain */
+  margin: var(--section-gap, 24px) auto 0; /* rata tengah + jarak antarbagian */
+  padding: 20px 22px 24px;
+  background: var(--putih);
+  border: 1px solid var(--garis);
+  border-radius: var(--radius-card, 28px);
+  color: var(--navy);
+}
+
+/* Judul + garis pemisah di bawahnya */
+.alur__judul {
+  margin: 0 0 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--garis);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Daftar tahap: grid 4 kolom sama lebar */
+.alur__daftar {
+  list-style: none;    /* hilangkan nomor bawaan <ol> */
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);  /* ubah angka 4 jika tahap bertambah */
+  gap: 14px;
+}
+
+
+
+   /* 4. KARTU TAHAP */
+   
+.tahap {
+  display: flex;
+  align-items: center;  /* sejajarkan isi secara vertikal */
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--kartu);
+  border: 1px solid var(--garis);
+  border-radius: 18px;
+}
+
+/* Lingkaran nomor urut (warna dasar = navy) */
+.tahap__nomor {
+  flex: none;           /* ukuran tetap, tidak ikut menyusut */
+  display: grid;
+  place-items: center;  /* angka tepat di tengah lingkaran */
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--putih);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Area teks mengambil sisa ruang di antara nomor dan badge */
+.tahap__teks {
+  flex: 1;
+  min-width: 0;         /* wajib agar text-overflow pada keterangan bekerja */
+}
+
+.tahap__nama {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Keterangan: satu baris, dipotong "..." jika terlalu panjang */
+.tahap__ket {
+  margin: 2px 0 0;
+  font-size: 0.8rem;
+  color: var(--abu-teks);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Badge jumlah item berbentuk kapsul */
+.tahap__jumlah {
+  flex: none;
+  min-width: 52px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--putih);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+
+
+   /* 5. WARNA NOMOR PER TAHAP (MODIFIER) */
+  
+   
+/* Tahap 2: abu-abu */
+.tahap--take .tahap__nomor { background: var(--abu-nomor); }
+
+/* Tahap 3: biru sedang */
+.tahap--editing .tahap__nomor { background: var(--navy-sedang); }
+
+/* Tahap 4: putih dengan bingkai navy */
+.tahap--tayang .tahap__nomor {
+  background: var(--putih);
+  color: var(--navy);
+  border: 2px solid var(--navy);
+}
+
+
+
+   /* 6. RESPONSIF */
+  
+/* Layar sedang (tablet): 2 kolom */
+@media (max-width: 1100px) {
+  .alur__daftar { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Layar kecil (ponsel): 1 kolom */
+@media (max-width: 600px) {
+  .alur__daftar { grid-template-columns: 1fr; }
+}

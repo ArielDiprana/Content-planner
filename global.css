@@ -1,0 +1,42 @@
+/* ==========================================================
+   GLOBAL CSS
+   Mengatur reset dasar, font, warna latar halaman, dan ukuran
+   wadah yang seragam untuk seluruh komponen Content Planner.
+   ========================================================== */
+
+:root {
+  /* --- Ukuran & tata letak seragam --- */
+  --container-max: 1200px;
+  --page-padding: 24px;
+  --section-gap: 24px;
+  --radius-card: 28px;
+  --radius-pill: 999px;
+
+  /* --- Font & warna dasar halaman --- */
+  --font-main: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg-page: #f4f5f8;
+  --text-main: #1a1f44;
+}
+
+/* ===== Reset dasar ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: var(--page-padding);
+  background: var(--bg-page);
+  font-family: var(--font-main);
+  color: var(--text-main);
+}
+
+/* Responsif padding halaman di layar kecil */
+@media (max-width: 600px) {
+  :root {
+    --page-padding: 12px;
+    --section-gap: 16px;
+  }
+}

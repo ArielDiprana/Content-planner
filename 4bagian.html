@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Menandakan dokumen ini memakai standar HTML5 -->
+<html lang="id">
+<!-- Elemen akar halaman; lang="id" = bahasa Indonesia (membantu SEO & screen reader) -->
+<head>
+  <!-- Bagian head: berisi pengaturan halaman yang tidak tampil langsung -->
+  <meta charset="UTF-8" />
+  <!-- Encoding UTF-8 agar semua karakter tampil benar -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Membuat halaman responsif di layar HP -->
+  <title>Content Planner – Ringkasan</title>
+  <!-- Judul yang muncul di tab browser -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Mempercepat koneksi ke Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Mempercepat koneksi ke server file font -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Memuat font Plus Jakarta Sans (mirip font pada gambar) -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Menghubungkan file CSS eksternal -->
+</head>
+
+<body>
+  <!-- Bagian body: seluruh isi yang tampil di halaman -->
+
+  <section class="stats" aria-label="Ringkasan konten">
+    <!-- Wadah 4 kartu; aria-label menjelaskan fungsi bagian ini untuk screen reader -->
+
+    <!-- ================= KARTU 1: SUDAH LUNAS ================= -->
+    <article class="card card--lunas">
+      <!-- Satu kartu. "card" = gaya dasar, "card--lunas" = variasi warna navy -->
+      <span class="card__icon">
+        <!-- Kotak kecil tempat ikon di kiri atas -->
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        <!-- Ikon centang (SVG). aria-hidden = disembunyikan dari screen reader karena hanya dekorasi -->
+      </span>
+      <p class="card__label">Sudah lunas</p>
+      <!-- Teks judul kartu -->
+      <p class="card__value"><small>Rp</small> 0</p>
+      <!-- Angka utama; <small> untuk "Rp" yang lebih kecil -->
+      <svg class="card__watermark" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      <!-- Ikon besar transparan di pojok kanan bawah sebagai hiasan latar -->
+    </article>
+
+    <!-- ================= KARTU 2: BELUM MASUK ================= -->
+    <article class="card card--belum">
+      <!-- Variasi warna abu-abu -->
+      <span class="card__icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <!-- Ikon jam: lingkaran + jarum -->
+      </span>
+      <p class="card__label">Belum masuk</p>
+      <p class="card__value"><small>Rp</small> 0</p>
+      <svg class="card__watermark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    </article>
+
+    <!-- ================= KARTU 3: KONTEN MENDESAK ================= -->
+    <article class="card card--mendesak">
+      <!-- Variasi warna biru tua -->
+      <span class="card__icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>
+        <!-- Ikon peringatan: segitiga + tanda seru -->
+      </span>
+      <p class="card__label">Konten mendesak</p>
+      <p class="card__value">0</p>
+      <!-- Tanpa "Rp" karena ini jumlah konten, bukan uang -->
+      <svg class="card__watermark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L2.5 20h19L12 3.5z"/><path d="M12 10v4.5M12 17.2v.1"/></svg>
+    </article>
+
+    <!-- ================= KARTU 4: SUDAH TAYANG ================= -->
+    <article class="card card--tayang">
+      <!-- Variasi warna putih dengan border -->
+      <span class="card__icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5z"/></svg>
+        <!-- Ikon play (segitiga mengarah ke kanan) -->
+      </span>
+      <p class="card__label">Sudah tayang</p>
+      <p class="card__value">0</p>
+      <svg class="card__watermark" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5-10-6.5z"/></svg>
+    </article>
+
+  </section>
+</body>
+</html>

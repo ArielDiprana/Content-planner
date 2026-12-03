@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- Agar tampilan menyesuaikan lebar layar ponsel -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alur produksi</title>
+  <link rel="stylesheet" href="alur-produksi.css">
+</head>
+<body>
+
+  <!-- aria-labelledby menghubungkan section dengan judulnya (aksesibilitas) -->
+  <section class="alur" aria-labelledby="alur-judul">
+    <h2 class="alur__judul" id="alur-judul">Alur produksi</h2>
+
+    <!-- <ol> dipakai karena tahapnya berurutan -->
+    <ol class="alur__daftar">
+
+      <!-- Tahap 1: Ide -->
+      <li class="tahap tahap--ide">
+        <!-- aria-hidden: nomor sudah tersirat dari urutan <ol> -->
+        <span class="tahap__nomor" aria-hidden="true">1</span>
+        <div class="tahap__teks">
+          <h3 class="tahap__nama">Ide</h3>
+          <p class="tahap__ket">Tentukan topik &amp; jadwal</p>
+        </div>
+        <span class="tahap__jumlah" aria-label="0 item">0</span>
+      </li>
+
+      <!-- Tahap 2: Take video -->
+      <li class="tahap tahap--take">
+        <span class="tahap__nomor" aria-hidden="true">2</span>
+        <div class="tahap__teks">
+          <h3 class="tahap__nama">Take video</h3>
+          <p class="tahap__ket">Rekam bahan video</p>
+        </div>
+        <span class="tahap__jumlah" aria-label="0 item">0</span>
+      </li>
+
+      <!-- Tahap 3: Editing -->
+      <li class="tahap tahap--editing">
+        <span class="tahap__nomor" aria-hidden="true">3</span>
+        <div class="tahap__teks">
+          <h3 class="tahap__nama">Editing</h3>
+          <p class="tahap__ket">Potong &amp; rapikan video</p>
+        </div>
+        <span class="tahap__jumlah" aria-label="0 item">0</span>
+      </li>
+
+      <!-- Tahap 4: Tayang -->
+      <li class="tahap tahap--tayang">
+        <span class="tahap__nomor" aria-hidden="true">4</span>
+        <div class="tahap__teks">
+          <h3 class="tahap__nama">Tayang</h3>
+          <p class="tahap__ket">Unggah &amp; publikasikan</p>
+        </div>
+        <span class="tahap__jumlah" aria-label="0 item">0</span>
+      </li>
+
+    </ol>
+  </section>
+
+</body>
+</html>

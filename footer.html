@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="footer.css" />
+  </head>
+  <body>
+    <!-- ========================================================= -->
+    <!-- FOOTER CONTENT PLANNER                                    -->
+    <!-- Letakkan di bagian paling bawah halaman, setelah konten utama. -->
+    <!-- Pastikan footer.css sudah dihubungkan lewat tag link di bagian head. -->
+    <!-- <link rel="stylesheet" href="footer.css">                 -->
+    <!-- ========================================================= -->
+
+    <!-- <footer> = elemen semantik untuk bagian bawah halaman; class "site-footer" jadi pembungkus utama -->
+    <footer class="site-footer">
+      <!-- Wadah pembatas lebar konten agar sejajar dengan navbar dan kartu di atasnya -->
+      <div class="site-footer__inner">
+        <!-- ===== BAGIAN ATAS: brand, navigasi, aksi cepat ===== -->
+        <!-- Grid 3 kolom (di mobile otomatis jadi 1 kolom) -->
+        <div class="site-footer__top">
+          <!-- Kolom 1: identitas brand -->
+          <div class="footer-brand">
+            <!-- Link logo, mengarah ke halaman Beranda -->
+            <a
+              href="/"
+              class="footer-brand__link"
+              aria-label="Content planner - kembali ke Beranda"
+            >
+              <!-- Lingkaran logo berisi ikon play (aria-hidden: ikon dekoratif, tidak dibaca screen reader) -->
+              <span class="footer-brand__logo" aria-hidden="true">
+                <!-- Ikon segitiga play berbentuk SVG 16x16 -->
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linejoin="round"
+                >
+                  <!-- Garis segitiga yang membentuk tombol play -->
+                  <path d="M7 5l12 7-12 7z" />
+
+                  <!-- Penutup SVG -->
+                </svg>
+
+                <!-- Penutup lingkaran logo -->
+              </span>
+
+              <!-- Nama aplikasi -->
+              <span class="footer-brand__name">Content planner</span>
+
+              <!-- Penutup link logo -->
+            </a>
+
+            <!-- Deskripsi singkat aplikasi -->
+            <p class="footer-brand__desc">
+              Atur jadwal posting, pantau progres produksi, dan catat pemasukan
+              endorsement di satu tempat.
+            </p>
+
+            <!-- Penutup kolom brand -->
+          </div>
+
+          <!-- Kolom 2: navigasi footer (nav + aria-label agar mudah dikenali screen reader) -->
+          <nav class="footer-nav" aria-label="Navigasi footer">
+            <!-- Judul kolom -->
+            <h2 class="footer-title">Menu</h2>
+
+            <!-- Daftar link; list dipakai karena ini kumpulan item sejenis -->
+            <ul class="footer-list">
+              <!-- Link ke Beranda -->
+              <li><a href="/" class="footer-link">Beranda</a></li>
+
+              <!-- Link ke halaman pengelolaan konten -->
+              <li>
+                <a href="/kelola-konten" class="footer-link">Kelola Konten</a>
+              </li>
+
+              <!-- Link ke halaman rekap -->
+              <li><a href="/rekap" class="footer-link">Rekap dan Data</a></li>
+
+              <!-- Penutup daftar -->
+            </ul>
+
+            <!-- Penutup nav -->
+          </nav>
+
+          <!-- Kolom 3: tombol aksi cepat, sama dengan tombol di hero -->
+          <div class="footer-actions">
+            <!-- Judul kolom -->
+            <h2 class="footer-title">Mulai cepat</h2>
+
+            <!-- Tombol utama (isi) untuk membuat konten baru -->
+            <a href="/kelola-konten/baru" class="btn btn--primary"
+              >Konten baru</a
+            >
+
+            <!-- Tombol sekunder (outline) untuk membuat endorsement baru -->
+            <a href="/endorsement/baru" class="btn btn--outline"
+              >Endorsement baru</a
+            >
+
+            <!-- Penutup kolom aksi -->
+          </div>
+
+          <!-- Penutup bagian atas -->
+        </div>
+
+        <!-- ===== BAGIAN BAWAH: hak cipta dan info platform ===== -->
+        <div class="site-footer__bottom">
+          <!-- Teks hak cipta; ubah tahun sesuai kebutuhan -->
+          <p class="footer-copy">
+            &copy; 2026 Content planner. Semua hak dilindungi.
+          </p>
+
+          <!-- Info platform yang didukung, ditampilkan sebagai chip kecil -->
+          <ul class="footer-tags" aria-label="Platform yang didukung">
+            <!-- Chip TikTok -->
+            <li class="footer-tag">TikTok</li>
+
+            <!-- Chip Reels -->
+            <li class="footer-tag">Reels</li>
+
+            <!-- Penutup daftar chip -->
+          </ul>
+
+          <!-- Penutup bagian bawah -->
+        </div>
+
+        <!-- Penutup wadah pembatas -->
+      </div>
+
+      <!-- Penutup footer -->
+    </footer>
+  </body>
+</html>
