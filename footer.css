@@ -1,0 +1,192 @@
+/* ===== PEMBUNGKUS & VARIABEL KHUSUS FOOTER ===== */
+.site-footer {
+  --navy-900: #1b2551; /* warna navy gelap: latar footer */
+  --navy-700: #2a3a6b; /* warna navy sedang: hover tombol outline */
+  --white: #ffffff; /* warna putih: teks dan tombol utama */
+  --muted: #b7bfd6; /* warna teks lembut di atas latar gelap */
+  --chip-bg: #e9ecf3; /* warna latar chip dan hover tombol */
+  --line: rgba(255, 255, 255, 0.15); /* warna garis pemisah tipis */
+  --space-xs: 8px; /* jarak sangat kecil */
+  --space-sm: 12px; /* jarak kecil */
+  --space-md: 24px; /* jarak sedang */
+  --space-lg: 40px; /* jarak besar */
+
+  margin-top: var(--section-gap, 24px); /* jarak dari konten di atasnya */
+  padding: 0; /* padding halaman sudah diatur di global.css */
+  font-family: var(--font-main, "Inter", system-ui, sans-serif);
+  line-height: 1.6; /* jarak antarbaris teks */
+}
+
+/* ===== KOTAK NAVY ===== */
+.site-footer__inner {
+  max-width: var(--container-max, 1200px); /* seragam dengan komponen lain */
+  margin: 0 auto; /* posisikan di tengah */
+  padding: var(--space-lg); /* ruang dalam kotak */
+  background-color: var(--navy-900); /* latar navy */
+  color: var(--white); /* teks default putih */
+  border-radius: var(--radius-card, 28px); /* sudut membulat */
+}
+
+/* ===== BAGIAN ATAS (3 KOLOM) ===== */
+.site-footer__top {
+  display: grid; /* aktifkan grid */
+  grid-template-columns: 1.6fr 1fr 1fr; /* kolom brand paling lebar */
+  gap: var(--space-lg); /* jarak antarkolom */
+  padding-bottom: var(--space-lg); /* ruang sebelum garis pemisah */
+  border-bottom: 1px solid var(--line); /* garis pemisah */
+}
+
+/* ===== BRAND ===== */
+.footer-brand__link {
+  display: inline-flex; /* logo dan teks berjajar */
+  align-items: center; /* sejajar vertikal */
+  gap: var(--space-sm); /* jarak logo ke teks */
+  color: inherit; /* ikuti warna induk */
+  text-decoration: none; /* hilangkan garis bawah */
+}
+
+.footer-brand__logo {
+  display: grid; /* dipakai untuk memusatkan ikon */
+  place-items: center; /* ikon tepat di tengah */
+  width: 40px; /* lebar lingkaran */
+  height: 40px; /* tinggi lingkaran */
+  background-color: var(--white); /* lingkaran putih */
+  color: var(--navy-900); /* ikon berwarna navy */
+  border-radius: 50%; /* bentuk lingkaran */
+}
+
+.footer-brand__name {
+  font-size: 1.25rem; /* ukuran nama brand */
+  font-weight: 700; /* huruf tebal */
+}
+
+.footer-brand__desc {
+  max-width: 42ch; /* batasi panjang baris */
+  margin: var(--space-sm) 0 0; /* jarak atas saja */
+  color: var(--muted); /* warna lembut */
+}
+
+/* ===== JUDUL KOLOM ===== */
+.footer-title {
+  margin: 0 0 var(--space-sm); /* jarak bawah ke isi kolom */
+  font-size: 1rem; /* ukuran teks normal */
+  font-weight: 600; /* sedikit tebal */
+}
+
+/* ===== DAFTAR LINK ===== */
+.footer-list {
+  display: grid; /* susun item ke bawah */
+  gap: var(--space-xs); /* jarak antaritem */
+  margin: 0; /* hapus margin bawaan */
+  padding: 0; /* hapus padding bawaan */
+  list-style: none; /* hapus bullet */
+}
+
+.footer-link {
+  color: var(--muted); /* warna lembut saat normal */
+  text-decoration: none; /* tanpa garis bawah */
+  transition: color 0.2s ease; /* animasi halus saat hover */
+}
+
+.footer-link:hover,
+.footer-link:focus-visible {
+  color: var(--white); /* putih penuh saat disorot */
+  text-decoration: underline; /* garis bawah sebagai penanda */
+}
+
+/* ===== TOMBOL ===== */
+.footer-actions {
+  display: flex; /* aktifkan flexbox */
+  flex-direction: column; /* tombol disusun ke bawah */
+  align-items: flex-start; /* lebar tombol sesuai isi */
+  gap: var(--space-xs); /* jarak antartombol */
+}
+
+.site-footer .btn {
+  display: inline-block; /* bisa diberi padding */
+  padding: var(--space-sm) var(--space-md); /* ruang dalam tombol */
+  font-family: inherit; /* ikuti font induk */
+  font-weight: 600; /* teks agak tebal */
+  text-decoration: none; /* tanpa garis bawah */
+  border: 1px solid transparent; /* border transparan agar ukuran seragam */
+  border-radius: var(--radius-pill, 999px); /* bentuk kapsul */
+  cursor: pointer; /* kursor tangan */
+  transition: background-color 0.2s ease; /* animasi halus */
+}
+
+.site-footer .btn--primary {
+  background-color: var(--white); /* tombol isi putih */
+  color: var(--navy-900); /* teks navy */
+}
+
+.site-footer .btn--primary:hover {
+  background-color: var(--chip-bg); /* sedikit gelap saat hover */
+}
+
+.site-footer .btn--outline {
+  background-color: transparent; /* tanpa isi */
+  color: var(--white); /* teks putih */
+  border-color: rgba(255, 255, 255, 0.5); /* garis tepi putih transparan */
+}
+
+.site-footer .btn--outline:hover {
+  background-color: var(--navy-700); /* terisi navy saat hover */
+}
+
+.site-footer a:focus-visible {
+  outline: 2px solid var(--white); /* garis fokus keyboard */
+  outline-offset: 3px; /* jarak garis fokus dari elemen */
+}
+
+/* ===== BAGIAN BAWAH ===== */
+.site-footer__bottom {
+  display: flex; /* tata letak horizontal */
+  justify-content: space-between; /* copyright kiri, chip kanan */
+  align-items: center; /* sejajar vertikal */
+  flex-wrap: wrap; /* turun baris di layar sempit */
+  gap: var(--space-sm); /* jarak minimum antarelemen */
+  padding-top: var(--space-md); /* ruang setelah garis pemisah */
+}
+
+.footer-copy {
+  margin: 0; /* hapus margin bawaan */
+  font-size: 0.875rem; /* ukuran kecil */
+  color: var(--muted); /* warna lembut */
+}
+
+.footer-tags {
+  display: flex; /* chip berjajar */
+  gap: var(--space-xs); /* jarak antarchip */
+  margin: 0; /* hapus margin bawaan */
+  padding: 0; /* hapus padding bawaan */
+  list-style: none; /* hapus bullet */
+}
+
+.footer-tag {
+  padding: 4px var(--space-sm); /* ruang dalam chip */
+  font-size: 0.875rem; /* ukuran kecil */
+  font-weight: 600; /* agak tebal */
+  color: var(--navy-900); /* teks navy */
+  background-color: var(--chip-bg); /* latar chip */
+  border-radius: var(--radius-pill); /* bentuk kapsul */
+}
+
+/* ===== RESPONSIF (layar <= 900px) ===== */
+@media (max-width: 900px) {
+  .site-footer__top {
+    grid-template-columns: 1fr; /* jadi satu kolom */
+    gap: var(--space-md); /* jarak diperkecil */
+  }
+
+  .site-footer__inner {
+    padding: var(--space-md); /* padding diperkecil */
+  }
+}
+
+/* ===== KURANGI ANIMASI (preferensi pengguna) ===== */
+@media (prefers-reduced-motion: reduce) {
+  .footer-link,
+  .site-footer .btn {
+    transition: none; /* matikan animasi */
+  }
+}

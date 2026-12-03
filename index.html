@@ -1,11 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Content Planner</title>
+
+    <!-- Font Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Global CSS dimuat lebih dulu, lalu CSS masing-masing komponen -->
+    <link rel="stylesheet" href="global.css" />
+    <link rel="stylesheet" href="navbar.css" />
+    <link rel="stylesheet" href="header.css" />
+    <link rel="stylesheet" href="alur_produksi.css" />
+    <link rel="stylesheet" href="4bagian.css" />
+    <link rel="stylesheet" href="footer.css" />
+  </head>
+  <body>
+    <!-- Wadah untuk masing-masing komponen -->
+    <div id="navbar"></div>
+    <div id="header"></div>
+    <div id="alur-produksi"></div>
+    <div id="empat-bagian"></div>
+    <div id="footer"></div>
+
+    <script>
+      async function loadPart(id, file) {
+        const res = await fetch(file);
+        const html = await res.text();
+        const doc = new DOMParser().parseFromString(html, "text/html");
+        document.getElementById(id).innerHTML = doc.body.innerHTML;
+      }
+
+      loadPart("navbar", "navbar.html");
+      loadPart("header", "header.html");
+      loadPart("alur-produksi", "alur_produksi.html");
+      loadPart("empat-bagian", "4bagian.html");
+      loadPart("footer", "footer.html");
+    </script>
+  </body>
 </html>

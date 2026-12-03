@@ -1,0 +1,169 @@
+.hero {
+  --color-surface: #ffffff; /* Warna latar kartu header (putih) */
+  --color-primary: #1c2a4a; /* Warna navy: judul, tombol utama, aksen kiri kartu */
+  --color-text: #6b7280; /* Warna teks deskripsi (abu) */
+  --color-eyebrow: #4b5563; /* Warna teks kecil di atas judul */
+  --color-muted: #c9ced6; /* Abu muda: lingkaran, garis, border kartu */
+  --color-grey: #9ca3af; /* Abu sedang: pil kanan bawah & tombol play */
+  --color-secondary-bg: #eceff4; /* Latar tombol sekunder */
+  --color-white: #ffffff; /* Putih murni untuk teks di tombol utama */
+
+  --space-card: 40px; /* Padding dalam kartu */
+  --accent-width: 8px; /* Ketebalan garis navy di sisi kiri kartu */
+
+  display: flex; /* Susun teks & ilustrasi berdampingan */
+  align-items: center; /* Posisikan di tengah secara vertikal */
+  justify-content: space-between; /* Teks di kiri, ilustrasi di kanan */
+  gap: 24px; /* Jarak minimum antara teks dan ilustrasi */
+  max-width: var(--container-max, 1200px); /* Batas lebar maksimum kartu */
+  margin: var(--section-gap, 24px) auto 0; /* Kartu di tengah halaman */
+  padding: var(--space-card); /* Ruang di dalam kartu */
+  background: var(--color-surface); /* Latar putih */
+  border: 1px solid var(--color-muted); /* Garis tepi tipis abu */
+  border-left: var(--accent-width) solid var(--color-primary); /* Garis navy tebal di kiri */
+  border-radius: var(--radius-card, 28px); /* Sudut membulat */
+}
+
+.hero__content {
+  max-width: 640px; /* Batasi lebar agar deskripsi turun ke 2 baris */
+}
+
+.hero__eyebrow {
+  margin: 0 0 6px; /* Jarak 6px ke bawah (ke judul) */
+  font-size: 0.95rem; /* Ukuran kecil */
+  font-weight: 600; /* Semi-tebal */
+  color: var(--color-eyebrow); /* Abu gelap */
+}
+
+.hero__title {
+  margin: 0 0 12px; /* Jarak ke bawah 12px */
+  font-size: clamp(2.2rem, 5vw, 3.4rem); /* Ukuran fleksibel min/ideal/max */
+  font-weight: 800; /* Sangat tebal */
+  letter-spacing: -0.03em; /* Huruf dirapatkan */
+  line-height: 1.1; /* Tinggi baris rapat */
+  color: var(--color-primary); /* Navy */
+}
+
+.hero__desc {
+  margin: 0 0 24px; /* Jarak ke bawah (ke tombol) */
+  font-size: 1.05rem; /* Sedikit lebih besar dari normal */
+  line-height: 1.7; /* Jarak antarbaris longgar */
+  color: var(--color-text); /* Abu */
+}
+
+.hero__actions {
+  display: flex; /* Tombol berjajar horizontal */
+  flex-wrap: wrap; /* Boleh turun baris di layar sempit */
+  gap: 12px; /* Jarak antartombol */
+}
+
+.hero .btn {
+  display: inline-block; /* Bisa diberi padding tapi tetap sebaris */
+  padding: 16px 26px; /* Ruang dalam: atas-bawah 16px, kiri-kanan 26px */
+  border-radius: var(--radius-pill, 999px); /* Bentuk kapsul */
+  font-family: inherit; /* Ikuti font induk */
+  font-size: 1rem; /* Ukuran teks normal */
+  font-weight: 700; /* Tebal */
+  text-decoration: none; /* Hilangkan garis bawah link */
+  cursor: pointer; /* Kursor berubah jadi tangan */
+  transition:
+    background 0.15s ease,
+    transform 0.15s ease; /* Animasi halus saat hover */
+}
+
+.hero .btn:hover {
+  transform: translateY(-1px); /* Tombol naik sedikit */
+}
+
+.hero .btn:focus-visible {
+  outline: 3px solid var(--color-grey); /* Garis fokus untuk pengguna keyboard */
+  outline-offset: 2px; /* Jarak garis fokus dari tombol */
+}
+
+.hero .btn--primary {
+  background: var(--color-primary); /* Latar navy */
+  color: var(--color-white); /* Teks putih */
+}
+
+.hero .btn--secondary {
+  background: var(--color-secondary-bg); /* Latar abu muda */
+  color: var(--color-primary); /* Teks navy */
+  border: 1.5px solid var(--color-grey); /* Border abu */
+  padding: 14.5px 24.5px; /* Dikurangi sebesar border agar ukuran sama */
+}
+
+.hero .btn--secondary:hover {
+  background: var(--color-muted); /* Latar sedikit lebih gelap saat hover */
+}
+
+.hero__art {
+  flex-shrink: 0; /* Jangan diperkecil oleh flexbox */
+}
+
+.hero__art svg {
+  display: block; /* Hilangkan celah kosong di bawah gambar */
+  max-width: 100%; /* Tidak melebihi lebar wadah */
+  height: auto; /* Jaga proporsi */
+}
+
+.art-circle {
+  fill: #eef0f4;
+  stroke: var(--color-muted);
+  stroke-width: 1;
+} /* Lingkaran latar HP */
+.art-phone {
+  fill: var(--color-primary);
+} /* Elemen navy (badan HP, garis, titik) */
+.art-screen {
+  fill: var(--color-primary);
+  stroke: var(--color-white);
+  stroke-width: 2;
+} /* Layar video */
+.art-play-bg {
+  fill: var(--color-grey);
+} /* Lingkaran tombol play */
+.art-card {
+  fill: var(--color-white);
+} /* Kartu putih di layar HP */
+.art-line {
+  fill: var(--color-muted);
+} /* Garis teks abu muda */
+.art-dot {
+  fill: var(--color-grey);
+} /* Titik indikator abu sedang */
+.art-grey {
+  fill: var(--color-grey);
+} /* Pil abu */
+.art-white {
+  fill: var(--color-white);
+} /* Garis putih dalam pil navy */
+.art-check-bg {
+  fill: var(--color-white);
+} /* Lingkaran putih penampung ikon */
+.art-check {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+} /* Garis centang */
+.art-clock {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+} /* Jarum jam */
+
+@media (max-width: 768px) {
+  /* Berlaku jika lebar layar ≤ 768px */
+  .hero {
+    flex-direction: column-reverse; /* Ilustrasi di atas, teks di bawah */
+    align-items: flex-start; /* Rata kiri */
+    padding: 28px 24px; /* Padding diperkecil */
+  }
+
+  .hero__art svg {
+    width: 200px; /* Ilustrasi diperkecil di HP */
+  }
+}

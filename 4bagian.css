@@ -1,0 +1,143 @@
+/* ---------- WADAH 4 KARTU & VARIABEL KHUSUS ---------- */
+.stats {
+  /* --- Warna tiap kartu --- */
+  --navy: #1b2748;               /* kartu "Sudah lunas" */
+  --grey: #9a9a9a;               /* kartu "Belum masuk" */
+  --blue: #2d3b6e;               /* kartu "Konten mendesak" */
+  --white: #ffffff;              /* kartu "Sudah tayang" */
+
+  /* --- Warna teks --- */
+  --text-light: #ffffff;         /* teks pada kartu gelap */
+  --text-grey: #2b2b2b;          /* teks pada kartu abu */
+  --text-dark: #111827;          /* teks pada kartu putih */
+
+  /* --- Warna kotak ikon --- */
+  --icon-bg-dark: rgba(255, 255, 255, 0.15);  /* kotak ikon transparan di kartu gelap */
+  --icon-bg-grey: #1b2748;                    /* kotak ikon navy di kartu abu */
+  --icon-bg-light: #e5e8f0;                   /* kotak ikon abu muda di kartu putih */
+
+  /* --- Warna border & bayangan --- */
+  --border-light: #1b2748;                    /* garis tepi kartu putih */
+  --shadow: 0 8px 20px rgba(27, 39, 72, 0.15);/* bayangan lembut di bawah kartu */
+
+  /* --- Ukuran & jarak --- */
+  --radius: 22px;                /* kelengkungan sudut kartu */
+  --radius-icon: 12px;           /* kelengkungan sudut kotak ikon */
+  --gap: 18px;                   /* jarak antar kartu */
+  --card-height: 218px;          /* tinggi kartu */
+  --pad: 26px;                   /* jarak isi kartu dari tepi */
+  --icon-box: 48px;              /* ukuran kotak ikon */
+
+  max-width: var(--container-max, 1200px);    /* seragam dengan komponen lain */
+  margin: var(--section-gap, 24px) auto 0;    /* rata tengah + jarak antarbagian */
+  display: grid;                              /* pakai CSS Grid */
+  grid-template-columns: repeat(4, 1fr);      /* 4 kolom sama lebar */
+  gap: var(--gap);                            /* jarak antar kartu */
+}
+
+/* ---------- STYLE DASAR KARTU ---------- */
+.card {
+  position: relative;            /* acuan posisi untuk watermark (absolute) */
+  height: var(--card-height);    /* tinggi kartu */
+  padding: var(--pad);           /* jarak isi dari tepi */
+  border-radius: var(--radius);  /* sudut membulat */
+  box-shadow: var(--shadow);     /* bayangan */
+  overflow: hidden;              /* potong watermark yang keluar kartu */
+  display: flex;                 /* susun isi dengan flexbox */
+  flex-direction: column;        /* isi tersusun vertikal */
+  justify-content: space-between;/* ikon di atas, label+angka di bawah */
+}
+
+/* ---------- KOTAK IKON (kiri atas) ---------- */
+.card__icon {
+  width: var(--icon-box);              /* lebar kotak */
+  height: var(--icon-box);             /* tinggi kotak */
+  border-radius: var(--radius-icon);   /* sudut membulat */
+  display: grid;                       /* grid untuk memusatkan ikon */
+  place-items: center;                 /* ikon di tengah kotak */
+}
+
+.card__icon svg {
+  width: 20px;                  /* ukuran ikon kecil */
+  height: 20px;
+  fill: none;                   /* tanpa isi warna */
+  stroke: currentColor;         /* garis ikon mengikuti warna teks */
+  stroke-width: 2;              /* ketebalan garis */
+  stroke-linecap: round;        /* ujung garis membulat */
+  stroke-linejoin: round;       /* sudut garis membulat */
+}
+
+/* ---------- TEKS ---------- */
+.card__label {
+  font-size: 17px;              /* ukuran label */
+  font-weight: 600;             /* agak tebal */
+  margin: 0 0 8px;              /* jarak ke angka */
+  position: relative;           /* agar tampil di atas watermark */
+  z-index: 1;
+}
+
+.card__value {
+  margin: 0;
+  font-size: 40px;              /* angka besar */
+  font-weight: 800;             /* sangat tebal */
+  line-height: 1;               /* rapatkan tinggi baris */
+  position: relative;           /* di atas watermark */
+  z-index: 1;
+}
+
+.card__value small {
+  font-size: 22px;              /* "Rp" lebih kecil dari angka */
+  font-weight: 700;
+}
+
+/* ---------- IKON BESAR TRANSPARAN (watermark) ---------- */
+.card__watermark {
+  position: absolute;           /* lepas dari alur, posisi bebas */
+  right: -18px;                 /* sedikit keluar kanan */
+  bottom: -18px;                /* sedikit keluar bawah */
+  width: 120px;                 /* ukuran besar */
+  height: 120px;
+  fill: none;
+  stroke: currentColor;         /* ikut warna teks kartu */
+  stroke-width: 2.2;            /* garis tebal */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.1;                 /* sangat transparan */
+}
+
+/* ---------- VARIASI KARTU ---------- */
+.card--lunas {
+  background: var(--navy);      /* latar navy */
+  color: var(--text-light);     /* teks putih */
+}
+.card--lunas .card__icon { background: var(--icon-bg-dark); }
+
+.card--belum {
+  background: var(--grey);      /* latar abu */
+  color: var(--text-grey);      /* teks gelap */
+}
+.card--belum .card__icon {
+  background: var(--icon-bg-grey); /* kotak ikon navy */
+  color: var(--text-light);        /* ikon putih */
+}
+
+.card--mendesak {
+  background: var(--blue);      /* latar biru tua */
+  color: var(--text-light);     /* teks putih */
+}
+.card--mendesak .card__icon { background: var(--icon-bg-dark); }
+
+.card--tayang {
+  background: var(--white);                    /* latar putih */
+  color: var(--text-dark);                     /* teks gelap */
+  border: 1px solid var(--border-light);       /* garis tepi tipis */
+}
+.card--tayang .card__icon { background: var(--icon-bg-light); }
+
+/* ---------- RESPONSIF ---------- */
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, 1fr); } /* tablet: 2 kolom */
+}
+@media (max-width: 480px) {
+  .stats { grid-template-columns: 1fr; }            /* HP: 1 kolom */
+}
